@@ -154,6 +154,13 @@ class _AntrianDetailViewState extends State<AntrianDetailView> {
     return Row(crossAxisAlignment: CrossAxisAlignment.start, children: children);
   }
 
+  String _paymentText(Map payment) {
+    final code = payment['payment_code'] ?? '';
+    if (payment['coverage'] == 'bpjs') return 'Ditanggung BPJS — $code';
+    final status = payment['status'] == 'lunas' ? 'Lunas' : 'Belum bayar';
+    return '$status — $code';
+  }
+
   Widget _content(Map<String, dynamic> v) {
     final st = visitStatus(v);
     final idx = _stepIndex(st);
@@ -272,9 +279,7 @@ class _AntrianDetailViewState extends State<AntrianDetailView> {
                     _kv('Tanggal', fmtDate(v['visit_date']),
                         extra: _time(queue['created_at']).isEmpty ? null : ' · ${_time(queue['created_at'])}'),
                     _kv('Keluhan', (v['complaint'] ?? '-').toString()),
-                    if (payment != null)
-                      _kv('Pembayaran',
-                          '${payment['status'] == 'lunas' ? 'Lunas' : 'Belum bayar'} — ${payment['payment_code'] ?? ''}'),
+                    if (payment != null) _kv('Pembayaran', _paymentText(payment)),
                     const SizedBox(height: 6),
                     Text('Tanggal pendaftaran ${_dateTime(v['created_at'])}',
                         style: const TextStyle(fontSize: 11, color: AppColors.faint)),

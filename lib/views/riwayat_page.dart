@@ -53,19 +53,27 @@ class _RiwayatPageState extends State<RiwayatPage> {
       return const Text('Pembayaran: —',
           style: TextStyle(fontSize: 12, color: AppColors.faint));
     }
+    final bpjs = p['coverage'] == 'bpjs';
     final lunas = p['status'] == 'lunas';
+    final Color bg = bpjs
+        ? const Color(0xFFF0F9FF)
+        : (lunas ? const Color(0xFFECFDF5) : const Color(0xFFFFFBEB));
+    final Color border = bpjs
+        ? const Color(0xFFBAE6FD)
+        : (lunas ? const Color(0xFFA7F3D0) : const Color(0xFFFDE68A));
+    final Color fg = bpjs
+        ? const Color(0xFF0369A1)
+        : (lunas ? const Color(0xFF047857) : const Color(0xFFB45309));
+    final label = bpjs ? 'Ditanggung BPJS' : (lunas ? 'Lunas' : 'Belum bayar');
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        color: lunas ? const Color(0xFFECFDF5) : const Color(0xFFFFFBEB),
+        color: bg,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: lunas ? const Color(0xFFA7F3D0) : const Color(0xFFFDE68A)),
+        border: Border.all(color: border),
       ),
-      child: Text('${lunas ? 'Lunas' : 'Belum bayar'} · ${p['payment_code'] ?? ''}',
-          style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w500,
-              color: lunas ? const Color(0xFF047857) : const Color(0xFFB45309))),
+      child: Text('$label · ${p['payment_code'] ?? ''}',
+          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: fg)),
     );
   }
 
